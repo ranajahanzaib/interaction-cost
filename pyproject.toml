@@ -1,0 +1,44 @@
+[project]
+name = "interactioncost"
+version = "0.1.0"
+description = "Research platform for observed conversational interaction patterns"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Rana Jahanzaib" }]
+requires-python = ">=3.12"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+urls = { Homepage = "https://github.com/ranajahanzaib/interaction-cost", Repository = "https://github.com/ranajahanzaib/interaction-cost", Issues = "https://github.com/ranajahanzaib/interaction-cost/issues" }
+dependencies = [
+  "datasets>=5.2.0",
+  "duckdb",
+  "fastapi",
+  "joblib",
+  "numpy",
+  "polars",
+  "pydantic-settings",
+  "scikit-learn",
+  "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = ["httpx", "pytest", "pytest-cov", "ruff"]
+
+[project.scripts]
+interactioncost = "interactioncost.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
