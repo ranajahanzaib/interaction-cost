@@ -5,29 +5,43 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: interactioncost-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: actions/setup-python@v7
         with:
-          node-version: 20
-
-      # Uncomment and adjust the steps below to match your project's setup
-
-      # - name: Install dependencies
-      #   run: npm ci
-
-      # - name: Lint
-      #   run: npm run lint
-
-      # - name: Run tests
-      #   run: npm test
-
-      # - name: Build
-      #   run: npm run build
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: uv sync --locked --all-groups
+      - name: Python checks
+        run: |
+          uv run ruff check src tests
+          uv run pytest
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "22.22.2"
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - name: Install frontend dependencies
+        working-directory: apps/web
+        run: pnpm install --frozen-lockfile
+      - name: Frontend checks
+        working-directory: apps/web
+        run: |
+          pnpm lint
+          pnpm exec tsc --noEmit
+          pnpm build
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
