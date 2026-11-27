@@ -1,0 +1,5 @@
+# Data governance
+
+Raw conversation logs may contain personal, sensitive, or harmful content. Keep them local and outside the public web root. Never commit raw/interim/processed datasets or model artifacts. The JSONL normalizer retains an allowlist and redacts email-like strings and phone-like patterns. It is not an adequate guarantee of de-identification: manually review a permitted sample and use a stronger audited PII process before research use or sharing.
+
+The streaming adapter excludes source records marked toxic at the conversation or message level when that flag is present. This is a source-provided filter, not a comprehensive moderation or safety review. The JSONL path does not apply this source-specific filter. Do not expose transcripts through this interface. The API does not retain submitted text; structured request logs omit bodies. Requests can still exist in browser memory and infrastructure logs outside this app. Respect source terms and deletion requests. Restrict filesystem access, remove raw data when no longer needed, and verify artifacts’ redistribution rights independently.

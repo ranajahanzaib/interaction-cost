@@ -60,8 +60,10 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-[INSERT CONTACT METHOD].
-All complaints will be reviewed and investigated promptly and fairly.
+the project maintainers using the contact information on the
+[repository owner's GitHub profile](https://github.com/ranajahanzaib). Do not
+include sensitive details in public issues. Reports will be reviewed as
+promptly and fairly as maintainer capacity allows.
 
 All community leaders are obligated to respect the privacy and security of the
 reporter of any incident.
